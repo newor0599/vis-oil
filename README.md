@@ -23,6 +23,15 @@ With vis-plug
 { "newor0599/vis-oil", alias="oil" },
 ```
 
+### How to use
+- Copy by copying the whole line of the entry
+- Delete by deleting the whole line of the entry
+- Rename by changing the name of the entry
+- Open multiple panes to easily copy/move entry to different path
+- Save the buffer when your satisfied with the changes to apply it
+
+**Note: During multiple pane with same path, oil priorotize the changes of the most left/bottom pane**
+
 ### Preview configuration
 ```lua
 -- Initialize default configuration
@@ -68,16 +77,16 @@ option with suffix `d` will operate in descending order
 
 ### Attribute option
 
-| option       | description                       |
-| ------------ | --------------------------------- |
-| size         | show entry size by automatic unit |
-| permissions  | show entry mode bit               |
-| date         | show date in locale format        |
-| filetype     | show entry filetype character     |
-| user owner   | show entry's user owner           |
-| group owner  | show entry's group owner          |
-| B,KB,MB,GB.. | show size in specific unit        |
-| *strftime*   | show time with custom strftime    |
+| option           | description                       |
+| ---------------- | --------------------------------- |
+| size             | show entry size by automatic unit |
+| permissions      | show entry mode bit               |
+| date             | show date in locale format        |
+| filetype         | show entry filetype character     |
+| user owner       | show entry's user owner           |
+| group owner      | show entry's group owner          |
+| B,KB,MB,GB,TB,PB | show size in specific unit        |
+| *strftime*       | show time with custom strftime    |
 
 ### Command usage
 ```lua
