@@ -20,17 +20,20 @@ SourceDestination = require("vis-oil.models.srcdst")
 FileAction = require("vis-oil.fileaction")
 Actions = require("vis-oil.models.actions")
 BufferCache = require("vis-oil.models.buffer_cache")
+Evaluation = require("vis-oil.evaluation")
 
 
 ---Main class for oil
 ---@class oil
 ---@field entry_cache EntryCache
 ---@field buffer_cache BufferCache[]
+---@field info? string
 oil = {
   window_ids = 0,
   entry_ids = 0,
   entry_cache = {},
   buffer_cache = {},
+  info = nil
 }
 
 ---@class oil.options
@@ -137,9 +140,7 @@ end
 function oil:open(method)
   local original_file = nil
 
-  if method == "horizontal" then
-    vis:command("new")
-  elseif method == "buffer" then
+  if method == "buffer" then
     if vis.win.oil then
       return
     end
@@ -159,6 +160,8 @@ function oil:open(method)
       original_file = vis.win.file.path
     end
     vis.win:set_syntax("text")
+  elseif method == "horizontal" then
+    vis:command("new")
   else
     method = "vertical"
     vis:command("vnew")
@@ -249,7 +252,7 @@ vis:command_register("oil", function(argv)
   if argv[1] == "redraw" then
     local oil = vis.win.oil
     if oil then
-      vis.win.oil:insert_data()
+      vis.win.oil:render_entries()
     end
   end
 end)
@@ -261,6 +264,33 @@ vis.events.subscribe(vis.events.INIT, function()
   oil.const.COPY_COLOR = vis.ui:style_push("fore:#d61a1a")
   oil.const.MOVE_COLOR = vis.ui:style_push("fore:#98bb6c")
   oil.const.DELETE_COLOR = vis.ui:style_push("fore:#b1459f")
+end)
+
+Evaluation.oil = oil
+
+vis.events.subscribe(vis.events.WIN_HIGHLIGHT, function(...)
+  local window = select(1, ...)
+  ---@type instance
+  local instance = window.oil
+  if not instance then
+    return
+  end
+  if oil.info then
+    vis:info(oil.info)
+    oil.info = nil
+  end
+  instance.window:style(oil.const.DIR_COLOR,
+                        0,
+                        math.abs(instance.directory_lines - 1))
+end)
+
+vis.events.subscribe(vis.events.FILE_SAVE_PRE, function(...)
+  return Evaluation:pre_write_action(...)
+end)
+
+vis.events.subscribe("OILINFO", function(...)
+  local s = select(1, ...)
+  oil.info = s
 end)
 
 setmetatable(oil, { __call = oil.init })
