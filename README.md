@@ -16,6 +16,7 @@ Edit your filesystem like a text buffer.
 ### Planned
 - Full posix system support
 - Icons
+- option to use lfs instead
 
 ### Installation
 With vis-plug
