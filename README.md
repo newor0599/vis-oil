@@ -60,7 +60,7 @@ oil.options.attributes = {"%D %H:%M"}
 oil.options.sort = { "directory", "hidden d", "size" }
 
 -- Set custom info column separator
-oil.options.separator = "╳ "
+oil.options.separator = "┃ "
 ```
 
 ### Sort options
